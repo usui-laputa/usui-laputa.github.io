@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>羽水式・無料天中殺チェック</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#263c59,#101827 65%);color:#f4ecd9;font-family:system-ui,sans-serif;line-height:1.8}
+main{max-width:620px;margin:auto;padding:28px 18px 48px;text-align:center}
+h1{font-size:clamp(23px,6vw,34px);color:#ebcd8d;letter-spacing:.05em}
+h2{color:#ebcd8d;font-size:22px}
+.panel{background:#17263b;border:1px solid #8b754d;border-radius:18px;padding:22px;margin:22px 0}
+label{display:block}
+input,button{font:inherit;width:100%;padding:12px;border-radius:9px;margin-top:10px}
+input{background:#fff;color:#18243a;border:1px solid #aaa}
+button{background:#e7c88a;color:#18243a;border:0;font-weight:bold;cursor:pointer}
+small{color:#c8c9d0}
+dl{text-align:left}
+dt{color:#d9bc82;font-size:14px}
+dd{margin:0 0 12px;font-size:19px}
+footer{font-size:13px;color:#d5c39f}
+svg{width:180px;height:125px}
+p{margin:10px 0}
+</style>
+</head>
+<body>
+<main>
+<small>境界を扱う人／霊能者　羽水</small>
+<div>
+<svg viewBox="0 0 180 125" role="img" aria-label="金色の月と黒猫クロノ">
+<circle cx="108" cy="47" r="40" fill="#e7c88a"/>
+<circle cx="124" cy="35" r="36" fill="#263c59"/>
+<g fill="#e7c88a">
+<circle cx="25" cy="24" r="2"/>
+<circle cx="153" cy="78" r="2"/>
+<circle cx="52" cy="12" r="2"/>
+</g>
+<g fill="#080e19" stroke="#c7aa72" stroke-width="1.2">
+<ellipse cx="83" cy="96" rx="28" ry="25"/>
+<path d="M61 63 L58 35 L77 48 Q88 44 98 48 L114 35 L111 65 Q110 85 85 85 Q62 84 61 63Z"/>
+<path d="M106 109 Q150 118 143 88" fill="none" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g fill="#e7c88a">
+<ellipse cx="76" cy="65" rx="3" ry="5"/>
+<ellipse cx="98" cy="65" rx="3" ry="5"/>
+</g>
+</svg>
+</div>
+<h1>羽水式・無料天中殺チェック</h1>
+<p>未来を恐れるためではなく、未来に備えるために。</p>
+<section class="panel">
+<form id="form">
+<label for="birth">生年月日（西暦）</label>
+<input id="birth" type="date" min="1900-01-01" required>
+<button>天中殺を調べる</button>
+</form>
+<small>登録不要・無料・入力情報は送信しません</small>
+</section>
+<section id="result" class="panel" hidden aria-live="polite">
+<h2 id="type"></h2>
+<dl>
+<dt>生まれた日の日干支</dt>
+<dd id="day"></dd>
+<dt>毎年の天中月（節入り基準）</dt>
+<dd id="month"></dd>
+<dt>現在または次の天中殺年（立春基準）</dt>
+<dd id="year"></dd>
+</dl>
+</section>
+<section class="panel">
+<h2>天中殺の過ごし方</h2>
+<p>慣れていることほど丁寧に。<br>大きな決断ほど冷静に。<br>時間にも心にも余裕を持ちましょう。</p>
+<small>天中殺は算命学上の分類です。事故や不幸を予測する科学的根拠は確立していません。年は立春、月は節入りで切り替わります。表示月は目安です。日干支は入力された暦日を基準とします。</small>
+</section>
+<footer>境界警備隊　羽水＆クロノ</footer>
+</main>
+<script>
+const types=['戌亥','申酉','午未','辰巳','寅卯','子丑'];
+const read=['いぬい','さるとり','うまひつじ','たつみ','とらう','ねうし'];
+const months=['10月・11月','8月・9月','6月・7月','4月・5月','2月・3月','12月・1月'];
+const mod=(a,b)=>(a%b+b)%b;
+function calc(s){
+let n=mod(Math.round((Date.parse(s+'T00:00:00Z')-Date.UTC(2000,0,1))/86400000)+54,60);
+return {n,i:Math.floor(n/10)}
+}
+const now=new Date();
+document.querySelector('#birth').max=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+document.querySelector('#form').addEventListener('submit',e=>{
+e.preventDefault();
+let {n,i}=calc(document.querySelector('#birth').value);
+let y=now.getFullYear();
+if(now.getMonth()===0||(now.getMonth()===1&&now.getDate()<4))y--;
+let start=2030-2*i;
+if(i>=3)start+=12;
+while(start+1<y)start+=12;
+while(start-12+1>=y)start-=12;
+document.querySelector('#type').textContent=types[i]+'天中殺（'+read[i]+'）';
+document.querySelector('#day').textContent='甲乙丙丁戊己庚辛壬癸'[n%10]+'子丑寅卯辰巳午未申酉戌亥'[n%12];
+document.querySelector('#month').textContent=months[i];
+document.querySelector('#year').textContent=start+'年・'+(start+1)+'年'+(now.getMonth()===1&&now.getDate()<=5?'（立春前後は要確認）':'');
+document.querySelector('#result').hidden=false;
+});
+</script>
+</body>
+</html>
